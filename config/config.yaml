@@ -1,0 +1,83 @@
+# Audite Configuration
+
+# Audio Settings
+audio:
+  sample_rate: 16000
+  channels: 1
+  chunk_size: 1024
+  format: "int16"
+  record_seconds: 300  # 5 minutes
+  
+# Model Configuration
+model:
+  name: "base"  # tiny, base, small, medium, large
+  device: "auto"  # auto, cuda, cpu
+  language: "auto"  # auto, en, es, fr, de, zh, etc.
+  cache_dir: "models_cache"
+  
+# Voice Activity Detection
+vad:
+  enabled: true
+  aggressiveness: 3  # 0-3 (least to most aggressive)
+  frame_duration_ms: 30
+  min_speech_frames: 3
+  silence_threshold: 0.1
+  
+# Streaming Configuration
+streaming:
+  enabled: true
+  chunk_duration: 1.5  # seconds
+  overlap_duration: 0.3  # seconds
+  max_latency: 2.0  # seconds
+  
+# Performance Settings
+performance:
+  max_memory_mb: 1024
+  buffer_size: 10
+  cleanup_interval: 30.0  # seconds
+  batch_size: 4
+  gpu_utilization_target: 0.7
+  
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/audite.log"
+  console: true
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  max_file_size_mb: 10
+  backup_count: 5
+  
+# Web Interface
+web:
+  host: "127.0.0.1"
+  port: 5000
+  debug: false
+  secret_key: "change-this-in-production"
+  cors_origins: ["http://localhost:5000", "http://127.0.0.1:5000"]
+  
+# Hotword Detection
+hotword:
+  enabled: false
+  
+# Output Configuration
+output:
+  default_format: "json"  # json, txt, srt, vtt, csv
+  export_dir: "exports"
+  auto_save: false
+  include_metadata: true
+  include_timestamps: true
+  include_confidence: true
+  
+# Advanced Features
+advanced:
+  punctuation_restoration: false
+  language_detection: true
+  summarization: false
+  keyword_spotting: false
+  
+# Development Settings
+development:
+  test_mode: false
+  mock_audio: false
+  debug_audio: false
+  profile_performance: false

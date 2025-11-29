@@ -1,0 +1,46 @@
+# Audite Requirements
+
+# Core Dependencies
+pyaudio>=0.2.14
+torch>=2.0.0
+openai-whisper>=20230314
+numpy>=1.24.3
+scipy>=1.10.1
+
+# Configuration and Data
+pyyaml>=6.0
+jsonschema>=4.17.3
+
+# Web Interface
+flask>=2.3.3
+flask-socketio>=5.3.4
+flask-cors>=4.0.0
+jinja2>=3.1.2
+
+# Hotword Detection
+pvporcupine>=3.0.1
+
+# Audio Processing
+librosa>=0.10.0
+soundfile>=0.12.1
+webrtcvad>=2.0.10
+
+# Performance Monitoring
+psutil>=5.9.5
+
+# Output Formats
+nltk>=3.8.1
+
+# Development Dependencies
+pytest>=7.4.0
+pytest-cov>=4.1.0
+flake8>=6.0.0
+mypy>=1.5.0
+black>=23.7.0
+ruff>=0.1.0
+
+# Optional: Advanced Features
+# transformers>=4.30.2  # For summarization
+# punctuator>=0.0.5    # For punctuation restoration
+# fastapi>=0.100.0      # Alternative web framework
+# sqlalchemy>=2.0.17    # For database integration
