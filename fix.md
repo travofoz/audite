@@ -33,8 +33,8 @@ git push -u origin master
 ### 4. Remove Picovoice References
 ```bash
 # Already removed from .env and config.yaml
-# Verify no picovoice references remain:
-grep -r picovoice . || echo "No picovoice references found"
+# Verify no unwanted references remain:
+grep -r "picovoice\|hotword" . || echo "No unwanted references found"
 ```
 
 ### 5. Clean Up Original Directory

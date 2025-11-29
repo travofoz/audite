@@ -1,13 +1,13 @@
 # Audite - Advanced Audio Transcription
 
-Audite is a comprehensive real-time audio transcription system powered by OpenAI's Whisper model, featuring web interface, hotword detection, and multiple output formats.
+Audite is a comprehensive real-time audio transcription system powered by OpenAI's Whisper model, featuring web interface and multiple output formats.
 
 ## Features
 
 - **Real-time Streaming Transcription** with < 2 second latency
 - **Voice Activity Detection** to reduce processing of silence
 - **Web Interface** with real-time updates via WebSocket
-- **Hotword Detection** for hands-free operation
+
 - **Multiple Output Formats** (JSON, SRT, VTT, CSV, Plain Text)
 - **Performance Monitoring** with memory and latency tracking
 - **Model Optimization** with caching and warmup
@@ -62,7 +62,7 @@ audite/
 │   ├── utils/          # Utilities and helpers
 │   ├── models/         # Model management and optimization
 │   ├── web/           # Web interface and API
-│   ├── hotword/       # Hotword detection
+
 │   ├── output/         # Export formatters
 │   └── ui/            # UI components and indicators
 ├── config/            # Configuration files

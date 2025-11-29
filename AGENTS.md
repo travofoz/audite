@@ -1,20 +1,20 @@
 # Audite - Agent Guidelines
 
 ## Commands
-- **Run web interface**: `source .venv/bin/activate && python -m audite.web.app`
-- **Run CLI applications**: `source .venv/bin/activate && python -m audite.cli.listen`, `source .venv/bin/activate && python -m audite.cli.realtime`, `source .venv/bin/activate && python -m audite.cli.streaming`
-- **Environment setup**: `uv venv` (if .venv doesn't exist), `source .venv/bin/activate`, `uv pip install -r requirements.txt`
-- **Run tests**: `source .venv/bin/activate && python -m pytest tests/`
-- **Lint**: `source .venv/bin/activate && ruff check src/`
-- **Type check**: `source .venv/bin/activate && python -m mypy src/`
-- **Format code**: `source .venv/bin/activate && ruff format src/`
+- **Run web interface**: `uv run python -m audite.web.app`
+- **Run CLI applications**: `uv run python -m audite.cli.listen`, `uv run python -m audite.cli.realtime`, `uv run python -m audite.cli.streaming`
+- **Environment setup**: `uv venv --python 3.12` (if .venv doesn't exist), `uv pip install -r requirements.txt`, `uv pip install -e .`
+- **Run tests**: `uv run python -m pytest tests/`
+- **Lint**: `uv run ruff check src/`
+- **Type check**: `uv run python -m mypy src/`
+- **Format code**: `uv run ruff format src/`
 
 ## Code Style Guidelines
 
 ### Imports
 - Group standard library, then third-party imports
 - Preferred order: `os`, `sys`, `threading`, `queue`, `tempfile`, `warnings`, `logging`, `time`, `json`, `yaml`
-- Third-party: `pyaudio`, `whisper`, `torch`, `numpy`, `scipy`, `flask`, `pvporcupine`
+- Third-party: `pyaudio`, `whisper`, `torch`, `numpy`, `scipy`, `flask`
 - Local imports: `from audite.core import ...`, `from audite.utils import ...`
 
 ### Naming Conventions
@@ -75,7 +75,7 @@ audite/
 │   │   ├── utils/       # Utilities and helpers
 │   │   ├── models/      # Model management
 │   │   ├── web/         # Web interface
-│   │   ├── hotword/     # Hotword detection
+
 │   │   ├── output/      # Export formatters
 │   │   ├── ui/          # UI components
 │   │   └── cli/         # Command line interfaces

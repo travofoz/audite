@@ -1,11 +1,11 @@
 [project]
 name = "audite"
 version = "1.0.0"
-description = "Advanced Audio Transcription System"
+description = "Realtime Audio Transcription System with Hotword Detection"
 authors = [{name = "Audite Team", email = "contact@audite.ai"}]
 license = {text = "MIT"}
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.8.1"
 keywords = ["audio", "transcription", "whisper", "speech-to-text", "real-time"]
 
 [project.urls]
@@ -25,8 +25,8 @@ audite-streaming = "audite.cli.streaming:main"
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
     "pytest>=7.4.0",
     "pytest-cov>=4.1.0",
     "flake8>=6.0.0",
