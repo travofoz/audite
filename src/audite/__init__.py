@@ -9,14 +9,14 @@ __version__ = "1.0.0"
 __author__ = "Audite Team"
 __email__ = "contact@audite.ai"
 
-from .core.audio_processor import AudioProcessor
-from .core.whisperx_transcriber import WhisperXTranscriber
-from .core.live_transcription import LiveTranscriptionService
 from .config.config_manager import ConfigManager
+from .core.audio_processor import AudioProcessor
+from .core.live_transcription import LiveTranscriptionService
+from .core.whisperx_transcriber import WhisperXTranscriber
 
 __all__ = [
     "AudioProcessor",
-    "WhisperXTranscriber",
-    "LiveTranscriptionService",
     "ConfigManager",
+    "LiveTranscriptionService",
+    "WhisperXTranscriber",
 ]

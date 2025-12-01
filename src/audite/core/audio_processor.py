@@ -7,8 +7,16 @@ import logging
 import queue
 import threading
 import time
-from typing import Optional, List, Dict, Tuple
-from pathlib import Path
+from typing import Dict, List, Optional
+
+# Import ModelManager for integration
+try:
+    from ..models.model_manager import ModelManager
+
+    MODEL_MANAGER_AVAILABLE = True
+except ImportError:
+    MODEL_MANAGER_AVAILABLE = False
+    ModelManager = None
 
 logger = logging.getLogger(__name__)
 
@@ -21,8 +29,8 @@ except ImportError:
     logger.warning("PyAudio not available. Install with: pip install pyaudio")
 
 try:
-    import soundfile as sf
     import numpy as np
+    import soundfile as sf
 
     SOUNDFILE_AVAILABLE = True
 except ImportError:
@@ -39,6 +47,7 @@ class AudioProcessor:
         channels: int = 1,
         chunk_size: int = 1024,
         format: int = None,
+        model_manager=None,
     ):
         """
         Initialize audio processor
@@ -52,6 +61,7 @@ class AudioProcessor:
         self.sample_rate = sample_rate
         self.channels = channels
         self.chunk_size = chunk_size
+        self.model_manager = model_manager
 
         if PYAUDIO_AVAILABLE:
             self.format = format or pyaudio.paInt16
@@ -316,6 +326,8 @@ class AudioProcessor:
 
     def cleanup(self) -> None:
         """Clean up audio resources"""
+        self.is_recording = False  # Stop recording flag
+
         if self.stream:
             try:
                 self.stream.stop_stream()
@@ -366,6 +378,33 @@ class AudioProcessor:
             logger.error(f"Failed to get device info for {device_id}: {e}")
             return None
 
+    def set_model_manager(self, model_manager):
+        """Set ModelManager for integration"""
+        self.model_manager = model_manager
+        logger.info("ModelManager integrated with AudioProcessor")
+
+    def get_optimal_model_for_device(self, device_id: int) -> Optional[str]:
+        """Get optimal model for specific device"""
+        if not self.model_manager:
+            return None
+
+        device_info = self.get_device_info(device_id)
+        if not device_info:
+            return None
+
+        # Get device recommendations from ModelManager
+        recommendations = self.model_manager.get_model_recommendations()
+
+        # Choose based on device capabilities
+        if device_info.get("max_input_channels", 0) >= 2:
+            # Multi-channel device, can handle larger models
+            for model in reversed(recommendations):
+                if model in ["medium", "large"]:
+                    return model
+
+        # Default to first recommendation
+        return recommendations[0] if recommendations else "base"
+
     def test_device(self, device_id: int, test_duration: float = 3.0) -> bool:
         """Test if a device is working by recording a short sample"""
         logger.info(f"Testing audio device {device_id} for {test_duration}s...")
@@ -392,9 +431,8 @@ class AudioProcessor:
                 total_bytes = sum(len(chunk) for chunk in audio_buffer)
                 logger.info(f"Device test successful: {total_bytes} bytes recorded")
                 return True
-            else:
-                logger.warning("Device test failed: no audio data received")
-                return False
+            logger.warning("Device test failed: no audio data received")
+            return False
 
         except Exception as e:
             logger.error(f"Device test failed: {e}")

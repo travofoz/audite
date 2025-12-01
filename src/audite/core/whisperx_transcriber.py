@@ -6,9 +6,7 @@ Handles transcription with integrated word-level timestamps and speaker diarizat
 import logging
 import os
 import re
-import time
-from typing import Optional, Dict, List, Tuple
-from pathlib import Path
+from typing import Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -405,14 +403,13 @@ class WhisperXTranscriber:
                 f"Extracted final {len(final_segments)} segments ({len(result)} chars)"
             )
             return result
-        else:
-            # Fallback to last portion of full text
-            full_text = transcription_data.get("full_text", "")
-            words = full_text.split()
-            target_words = min(len(words), duration_secs // 4)
-            if target_words > 0:
-                return " ".join(words[-target_words:])
-            return full_text
+        # Fallback to last portion of full text
+        full_text = transcription_data.get("full_text", "")
+        words = full_text.split()
+        target_words = min(len(words), duration_secs // 4)
+        if target_words > 0:
+            return " ".join(words[-target_words:])
+        return full_text
 
     def validate_transcription(self, transcription_data: Dict) -> bool:
         """Validate transcription quality"""
@@ -560,9 +557,7 @@ class WhisperXTranscriber:
                 confidence = 0.0
 
             # Boost confidence for clear patterns
-            if agent_score > customer_score * 2:
-                confidence = min(0.95, confidence * 1.2)
-            elif customer_score > agent_score * 2:
+            if agent_score > customer_score * 2 or customer_score > agent_score * 2:
                 confidence = min(0.95, confidence * 1.2)
 
             speaker_roles[speaker] = {"role": role, "confidence": round(confidence, 3)}

@@ -5,7 +5,7 @@ Configuration manager for Audite
 import logging
 import os
 from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Any, Dict, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -62,7 +62,7 @@ class ConfigManager:
         try:
             import yaml
 
-            with open(self.config_path, "r") as f:
+            with open(self.config_path) as f:
                 file_config = yaml.safe_load(f)
                 self._merge_config(self.config, file_config)
             logger.info(f"Configuration loaded from {self.config_path}")
@@ -107,6 +107,11 @@ class ConfigManager:
             config = config[k]
 
         config[keys[-1]] = value
+
+    def update(self, updates: Dict[str, Any]) -> None:
+        """Update multiple configuration values"""
+        for key, value in updates.items():
+            self.set(key, value)
 
     def save(self, path: Optional[str] = None) -> bool:
         """Save configuration to file"""

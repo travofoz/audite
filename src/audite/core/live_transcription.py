@@ -4,14 +4,13 @@ Handles real-time audio recording and transcription
 """
 
 import logging
+import os
+import tempfile
 import threading
 import time
 import uuid
-import tempfile
-import os
-from typing import Optional, Dict, List, Callable
-from queue import Queue, Empty
-from pathlib import Path
+from queue import Empty, Queue
+from typing import Callable, Dict, List, Optional
 
 from .audio_processor import AudioProcessor
 from .whisperx_transcriber import WhisperXTranscriber
@@ -246,9 +245,8 @@ class LiveTranscriptionService:
 
             if transcription_result and transcription_result.get("status") == "success":
                 return transcription_result
-            else:
-                logger.warning(f"Transcription failed: {transcription_result}")
-                return None
+            logger.warning(f"Transcription failed: {transcription_result}")
+            return None
 
         except Exception as e:
             logger.error(f"Audio chunk transcription failed: {e}")

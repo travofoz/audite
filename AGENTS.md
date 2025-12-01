@@ -51,6 +51,33 @@
 - Hot-reload support for runtime changes
 - Separate configs for different environments
 
+### Voice Activity Detection (VAD)
+- Use WebRTC VAD for speech detection (webrtcvad)
+- Configurable aggressiveness (0-3, higher = more aggressive)
+- Frame duration: 30ms (configurable: 10, 20, 30ms)
+- Speech threshold: 3 consecutive speech frames
+- Silence threshold: 5 consecutive silence frames
+- Fallback to energy-based VAD when webrtcvad unavailable
+- Performance metrics: silence reduction, speech detection rate
+
+### Audio Buffer Management
+- Use circular buffers for efficient memory management
+- Configurable buffer size (default: 30 seconds)
+- Thread-safe operations with locks
+- Audio level monitoring with RMS calculation
+- Buffer statistics: utilization, overruns, underruns
+- Support for multiple named buffers
+- Automatic buffer resizing and cleanup
+
+### Streaming Transcription
+- Overlap handling to avoid missing speech at chunk boundaries
+- Configurable chunk duration (default: 1.5s)
+- Configurable overlap duration (default: 0.3s)
+- Batch processing for improved GPU utilization
+- Performance tracking: latency, throughput, real-time factor
+- Graceful dependency handling (torch, whisper, numpy)
+- Result callbacks and queue management
+
 ### Model Management
 - Use `ModelManager` for model loading and caching
 - Implement model warmup for better performance

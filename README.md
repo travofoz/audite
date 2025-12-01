@@ -25,9 +25,9 @@ cd audite
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Create virtual environment and install dependencies
-uv venv
+uv venv --python 3.12
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-uv pip install -r requirements.txt
+uv sync --dev
 
 # Copy environment file and configure
 cp .env.example .env
@@ -38,12 +38,18 @@ cp .env.example .env
 
 ```bash
 # Web interface (recommended)
-python -m audite.web.app
+uv run python -m audite.web.app
 
 # Command line interface
-python -m audite.cli.listen
-python -m audite.cli.realtime
-python -m audite.cli.streaming
+uv run python -m audite.cli.listen --help
+uv run python -m audite.cli.realtime --help
+uv run python -m audite.cli.streaming --help
+
+# Quick examples
+uv run python -m audite.cli.listen --list-devices
+uv run python -m audite.cli.listen --device 2 --duration 30
+uv run python -m audite.cli.realtime --model small --diarization
+uv run python -m audite.cli.streaming audio.wav --format json
 ```
 
 ### Web Interface
@@ -110,10 +116,13 @@ Follow the patterns in `AGENTS.md` for consistent code style and architecture.
 
 ### Documentation
 
-See `docs/` directory for detailed documentation:
-- `API.md` - REST API documentation
-- `DEVELOPMENT.md` - Development guide
-- `DEPLOYMENT.md` - Deployment instructions
+See `docs/DOCUMENTATION.md` for comprehensive documentation:
+- Installation and setup instructions
+- CLI reference with examples
+- Core component API
+- Configuration guide
+- Development and troubleshooting
+- Performance optimization tips
 
 ## License
 
